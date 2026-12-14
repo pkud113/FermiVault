@@ -35,7 +35,7 @@
     <label class="key" for={id} title={p.key}>{p.key}</label>
     <button class="x" aria-label={t("Remove {property}", { property: p.key })} title={t("Remove property")} onclick={() => edit((text) => removeProp(text, p.key))}>✕</button>
     {#if kind(p.value) === "check"}
-      <input {id} type="checkbox" checked={p.value === "true"} onchange={(e) => edit((text) => setProp(text, p.key, e.currentTarget.checked ? "true" : "false"))} />
+      <input {id} type="checkbox" checked={typeof p.value === "string" && p.value.toLowerCase() === "true"} onchange={(e) => edit((text) => setProp(text, p.key, e.currentTarget.checked ? "true" : "false"))} />
     {:else if kind(p.value) === "date"}
       <input {id} type="date" value={p.value} onchange={(e) => edit((text) => setProp(text, p.key, e.currentTarget.value))} />
     {:else}

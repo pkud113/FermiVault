@@ -79,3 +79,19 @@ test("live preview collapses the YAML; going into it or source mode shows it; th
   await page.shot("properties-collapsed");
   await page.close();
 });
+
+test("mixed-case booleans display correctly and toggle on the first click", async () => {
+  const path = "Boolean properties.md";
+  const page = await open({ files: { [path]: "---\npinned: TRUE\narchived: False\n---\n# Boolean properties\n" } });
+  try {
+    await showProperties(page, "Boolean properties");
+    assert.deepEqual(
+      await page.js(`[...document.querySelectorAll("aside.right .prop input[type=checkbox]")].map((input) => input.checked)`),
+      [true, false],
+    );
+    await page.click("aside.right .prop input[id=prop-0]");
+    await page.until(`__fv.files.get(${JSON.stringify(path)}).includes("pinned: false\\narchived: False")`, "the unchecked property to save");
+  } finally {
+    await page.close();
+  }
+});
