@@ -122,6 +122,11 @@ pnpm tauri dev
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for the project layout, tests and performance budgets. `fixtures/test-vault` is a small vault for trying things out.
 
+## Contributors
+
+- [Pardhu Kudumula](https://github.com/pkud113) — creator and maintainer.
+- [OpenAI Codex (ChatGPT)](https://openai.com/codex/) — AI-assisted development and code review.
+
 ## License
 
 [MIT](LICENSE)
